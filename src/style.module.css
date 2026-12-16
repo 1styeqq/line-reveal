@@ -1,0 +1,18 @@
+.text {
+  display: block;
+  line-height: 1.2;
+}
+
+/* satır maskesi: her satır kendi kutusundan yükselir */
+.lineMask {
+  display: block;
+  overflow: hidden;
+  /* descender'lar (g, y, p) maskede kırpılmasın */
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.lineInner {
+  display: block;
+  will-change: transform;
+}
