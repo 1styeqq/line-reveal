@@ -82,7 +82,10 @@ export default function LineReveal({
       try {
         st?.kill();
         reveal.kill();
+        // react yeni metni çoktan yazdıysa revert eskisini geri getirir: yenisi korunur
+        const text = el.contains(lines[0]) ? null : el.textContent;
         split.revert();
+        if (text !== null) el.textContent = text;
       } catch (e) {
         // noop
       }
